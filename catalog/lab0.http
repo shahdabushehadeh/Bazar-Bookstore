@@ -1,0 +1,2 @@
+### Purchase Test
+POST http://localhost:5002/purchase/1

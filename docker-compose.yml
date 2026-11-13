@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  catalog:
+    build: ./catalog
+    container_name: catalog_server
+    ports:
+      - "5001:5001"
+    networks:
+      - bazar_network
+
+  order:
+    build: ./order
+    container_name: order_server
+    ports:
+      - "5002:5002"
+    depends_on:
+      - catalog
+    networks:
+      - bazar_network
+
+  frontend:
+    build: ./frontend
+    container_name: frontend_server
+    ports:
+      - "5000:5000"
+    depends_on:
+      - catalog
+      - order
+    networks:
+      - bazar_network
+
+networks:
+  bazar_network:
+    driver: bridge
