@@ -1,0 +1,60 @@
+Bazar.com - Sample Test Output
+================================
+
+Test 1: Search for Books
+------------------------
+Request:
+GET http://localhost:5000/search/distributed%20systems
+
+Result:
+SUCCESS - Two matching books were returned.
+
+Test 2: Get Book Information
+----------------------------
+Request:
+GET http://localhost:5000/info/2
+
+Result:
+SUCCESS
+Book ID: 2
+Price: 50
+Quantity: 9 (after the first successful purchase)
+
+Test 3: Purchase a Book
+-----------------------
+Request:
+POST http://localhost:5000/purchase/2
+
+Result:
+SUCCESS
+Remaining quantity: 9
+
+Test 4: Book Not Found
+----------------------
+Request:
+GET http://localhost:5000/info/999
+
+Result:
+HTTP 404 - Not Found
+
+Test 5: Concurrent Purchases
+----------------------------
+Request:
+Three POST requests to /purchase/2 at the same time.
+
+Result:
+SUCCESS
+All three purchases completed.
+The book quantity decreased three times.
+
+Expected quantity after the concurrent test: 6
+(Starting from 9, assuming no other purchases were made.)
+
+Test Summary
+------------
+Search: PASSED
+Book information: PASSED
+Purchase: PASSED
+Stock update: PASSED
+Invalid book ID: PASSED
+Concurrent purchases: PASSED
