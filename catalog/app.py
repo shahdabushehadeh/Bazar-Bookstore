@@ -101,5 +101,44 @@ def update(item_id):
         connection.close()
 
 
+# Atomic stock decrement for concurrent purchases
+@app.route("/decrement/<int:item_id>", methods=["POST"])
+def decrement(item_id):
+    connection = get_connection()
+
+    try:
+        connection.execute("BEGIN IMMEDIATE")
+
+        row = connection.execute(
+            "SELECT title, quantity FROM books WHERE id = ?",
+            (item_id,)
+        ).fetchone()
+
+        if row is None:
+            connection.rollback()
+            return jsonify({"error": "Book not found"}), 404
+
+        if row["quantity"] <= 0:
+            connection.rollback()
+            return jsonify({"error": "Book out of stock"}), 400
+
+        new_quantity = row["quantity"] - 1
+
+        connection.execute(
+            "UPDATE books SET quantity = ? WHERE id = ?",
+            (new_quantity, item_id)
+        )
+
+        connection.commit()
+
+        return jsonify({
+            "title": row["title"],
+            "remaining_quantity": new_quantity
+        }), 200
+
+    finally:
+        connection.close()
+
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5001, debug=True)
