@@ -58,3 +58,28 @@ Purchase: PASSED
 Stock update: PASSED
 Invalid book ID: PASSED
 Concurrent purchases: PASSED
+order_server  | bought book RPCs for Noobs
+order_server  | 172.18.0.4 - - [15/Nov/2026 16:08:10] "POST /purchase/2 HTTP/1.1" 200 -
+order_server  | bought book RPCs for Noobs
+order_server  | 172.18.0.4 - - [15/Nov/2026 16:16:09] "POST /purchase/2 HTTP/1.1" 200 -
+order_server  | bought book RPCs for Noobs
+order_server  | 172.18.0.4 - - [15/Nov/2026 16:16:09] "POST /purchase/2 HTTP/1.1" 200 -
+order_server  | bought book RPCs for Noobs
+order_server  | 172.18.0.4 - - [15/Nov/2026 16:16:09] "POST /purchase/2 HTTP/1.1" 200 -
+
+
+=== Search Output ===
+{
+    "value":  [
+                  {
+                      "id":  1,
+                      "title":  "How to get a good grade in DOS in 40 minutes a day"
+                  },
+                  {
+                      "id":  2,
+                      "title":  "RPCs for Noobs"
+                  }
+              ],
+    "Count":  2
+}
+=== Book Information Output ===

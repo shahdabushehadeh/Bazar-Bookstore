@@ -118,7 +118,19 @@ For example, we purchased book number 2. After the purchase, the remaining quant
 
 We also sent three purchase requests at the same time and observed that the quantity decreased three times.
 
-### 9. Conclusion
+### 9. Future Improvements
+
+There are a few things we could improve in the future.
+
+First, we could add a simple web interface so users can search for books and purchase them without using PowerShell commands.
+
+We could also improve error handling between services. For example, if the stock quantity is decreased but saving the order fails, the system should have a way to restore the quantity.
+
+Another improvement would be adding more tests for concurrent purchases, especially when only one copy of a book is left.
+
+Finally, we could make the service addresses configurable so the application can run more easily on different machines.
+
+### 10. Conclusion
 
 In this project, we built an online bookstore using three separate services. We learned how services communicate through REST APIs and how Docker can be used to run them together.
 
