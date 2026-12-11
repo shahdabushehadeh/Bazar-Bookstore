@@ -1,0 +1,104 @@
+catalog_server    | Catalog role: primary
+catalog_server    |  * Serving Flask app 'app'
+catalog_server    |  * Debug mode: off
+catalog_server    | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+catalog_server    |  * Running on all addresses (0.0.0.0)
+catalog_server    |  * Running on http://127.0.0.1:5001
+catalog_server    |  * Running on http://172.19.0.2:5001
+catalog_server    | [33mPress CTRL+C to quit[0m
+catalog_server    | 172.19.0.1 - - [11/Dec/2026 16:51:34] "GET /info/5 HTTP/1.1" 200 -
+frontend_server   |  * Serving Flask app 'app'
+catalog_server_2  | Catalog role: replica
+catalog_server_2  |  * Serving Flask app 'app'
+catalog_server    | 172.19.0.6 - - [11/Dec/2026 16:51:44] "GET /info/5 HTTP/1.1" 200 -
+catalog_server    | INVALIDATION ACK: Book 5
+catalog_server    | PRIMARY SYNC COMPLETE: Book 5, price=55, quantity=8
+catalog_server    | 172.19.0.1 - - [11/Dec/2026 16:51:53] "PUT /update/5 HTTP/1.1" 200 -
+catalog_server    | 172.19.0.1 - - [11/Dec/2026 16:52:04] "GET /info/5 HTTP/1.1" 200 -
+frontend_server   |  * Debug mode: off
+catalog_server    | INVALIDATION ACK: Book 5
+catalog_server    | PRIMARY SYNC COMPLETE: Book 5, price=60, quantity=7
+catalog_server    | 172.19.0.3 - - [11/Dec/2026 16:53:02] "PUT /update/5 HTTP/1.1" 200 -
+catalog_server    | 172.19.0.1 - - [11/Dec/2026 16:53:09] "GET /info/5 HTTP/1.1" 200 -
+catalog_server    | 172.19.0.6 - - [11/Dec/2026 16:53:09] "GET /info/5 HTTP/1.1" 200 -
+catalog_server    | INVALIDATION ACK: Book 5
+catalog_server    | PRIMARY SYNC COMPLETE: Book 5, price=60.0, quantity=6
+catalog_server    | 172.19.0.3 - - [11/Dec/2026 16:53:55] "POST /decrement/5 HTTP/1.1" 200 -
+catalog_server    | 172.19.0.1 - - [11/Dec/2026 16:53:55] "GET /info/5 HTTP/1.1" 200 -
+frontend_server   | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+frontend_server   |  * Running on all addresses (0.0.0.0)
+frontend_server   |  * Running on http://127.0.0.1:5000
+catalog_server_2  |  * Debug mode: off
+frontend_server   |  * Running on http://172.19.0.6:5000
+frontend_server   | [33mPress CTRL+C to quit[0m
+frontend_server   | 172.19.0.1 - - [11/Dec/2026 16:46:02] "POST /cache/clear HTTP/1.1" 200 -
+catalog_server_2  | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+frontend_server   | CACHE MISS: Book 5
+frontend_server   | Request forwarded to: http://catalog:5001
+catalog_server_2  |  * Running on all addresses (0.0.0.0)
+catalog_server_2  |  * Running on http://127.0.0.1:5001
+catalog_server_2  |  * Running on http://172.19.0.3:5001
+catalog_server_2  | [33mPress CTRL+C to quit[0m
+catalog_server_2  | 172.19.0.1 - - [11/Dec/2026 16:51:35] "GET /info/5 HTTP/1.1" 200 -
+frontend_server   | 172.19.0.1 - - [11/Dec/2026 16:46:02] "GET /info/5 HTTP/1.1" 200 -
+catalog_server_2  | REPLICA SYNC: Book 5, price=55, quantity=8
+frontend_server   | CACHE HIT: Book 5
+frontend_server   | 172.19.0.1 - - [11/Dec/2026 16:46:03] "GET /info/5 HTTP/1.1" 200 -
+catalog_server_2  | 172.19.0.2 - - [11/Dec/2026 16:51:53] "POST /internal/sync/5 HTTP/1.1" 200 -
+catalog_server_2  | 172.19.0.1 - - [11/Dec/2026 16:52:04] "GET /info/5 HTTP/1.1" 200 -
+catalog_server_2  | 172.19.0.6 - - [11/Dec/2026 16:52:14] "GET /info/5 HTTP/1.1" 200 -
+frontend_server   | CACHE INVALIDATED: Book 5
+catalog_server_2  | REPLICA SYNC: Book 5, price=60, quantity=7
+frontend_server   | 172.19.0.1 - - [11/Dec/2026 16:46:10] "POST /cache/invalidate/5 HTTP/1.1" 200 -
+frontend_server   | 172.19.0.1 - - [11/Dec/2026 16:46:28] "[35m[1mGET /info/5 HTTP/1.1[0m" 503 -
+frontend_server   | UPDATE COMPLETED: Book 5
+frontend_server   | 172.19.0.1 - - [11/Dec/2026 16:46:57] "POST /cache/complete/5 HTTP/1.1" 200 -
+frontend_server   | CACHE MISS: Book 5
+frontend_server   | Request forwarded to: http://catalog2:5001
+catalog_server_2  | 172.19.0.2 - - [11/Dec/2026 16:53:02] "POST /internal/sync/5 HTTP/1.1" 200 -
+catalog_server_2  | 172.19.0.1 - - [11/Dec/2026 16:53:02] "PUT /update/5 HTTP/1.1" 200 -
+catalog_server_2  | 172.19.0.1 - - [11/Dec/2026 16:53:09] "GET /info/5 HTTP/1.1" 200 -
+frontend_server   | 172.19.0.1 - - [11/Dec/2026 16:47:08] "GET /info/5 HTTP/1.1" 200 -
+catalog_server_2  | REPLICA SYNC: Book 5, price=60.0, quantity=6
+frontend_server   | CACHE HIT: Book 5
+catalog_server_2  | 172.19.0.2 - - [11/Dec/2026 16:53:55] "POST /internal/sync/5 HTTP/1.1" 200 -
+catalog_server_2  | 172.19.0.1 - - [11/Dec/2026 16:53:55] "POST /decrement/5 HTTP/1.1" 200 -
+frontend_server   | 172.19.0.1 - - [11/Dec/2026 16:47:08] "GET /info/5 HTTP/1.1" 200 -
+frontend_server   | 172.19.0.1 - - [11/Dec/2026 16:47:10] "GET /cache/stats HTTP/1.1" 200 -
+frontend_server   | 172.19.0.1 - - [11/Dec/2026 16:51:44] "POST /cache/clear HTTP/1.1" 200 -
+catalog_server_2  | 172.19.0.1 - - [11/Dec/2026 16:53:55] "GET /info/5 HTTP/1.1" 200 -
+catalog_server_2  | 172.19.0.6 - - [11/Dec/2026 16:53:55] "GET /info/5 HTTP/1.1" 200 -
+frontend_server   | CACHE MISS: Book 5
+frontend_server   | Request forwarded to: http://catalog:5001
+frontend_server   | 172.19.0.1 - - [11/Dec/2026 16:51:44] "GET /info/5 HTTP/1.1" 200 -
+frontend_server   | CACHE HIT: Book 5
+frontend_server   | 172.19.0.1 - - [11/Dec/2026 16:51:45] "GET /info/5 HTTP/1.1" 200 -
+frontend_server   | CACHE INVALIDATED: Book 5
+frontend_server   | 172.19.0.2 - - [11/Dec/2026 16:51:53] "POST /cache/invalidate/5 HTTP/1.1" 200 -
+frontend_server   | UPDATE COMPLETED: Book 5
+frontend_server   | 172.19.0.2 - - [11/Dec/2026 16:51:53] "POST /cache/complete/5 HTTP/1.1" 200 -
+frontend_server   | CACHE MISS: Book 5
+frontend_server   | Request forwarded to: http://catalog2:5001
+frontend_server   | 172.19.0.1 - - [11/Dec/2026 16:52:14] "GET /info/5 HTTP/1.1" 200 -
+frontend_server   | CACHE HIT: Book 5
+frontend_server   | 172.19.0.1 - - [11/Dec/2026 16:52:14] "GET /info/5 HTTP/1.1" 200 -
+frontend_server   | 172.19.0.1 - - [11/Dec/2026 16:52:16] "GET /cache/stats HTTP/1.1" 200 -
+frontend_server   | CACHE INVALIDATED: Book 5
+frontend_server   | 172.19.0.2 - - [11/Dec/2026 16:53:02] "POST /cache/invalidate/5 HTTP/1.1" 200 -
+frontend_server   | UPDATE COMPLETED: Book 5
+frontend_server   | 172.19.0.2 - - [11/Dec/2026 16:53:02] "POST /cache/complete/5 HTTP/1.1" 200 -
+frontend_server   | CACHE MISS: Book 5
+frontend_server   | Request forwarded to: http://catalog:5001
+frontend_server   | 172.19.0.1 - - [11/Dec/2026 16:53:09] "GET /info/5 HTTP/1.1" 200 -
+frontend_server   | CACHE HIT: Book 5
+frontend_server   | 172.19.0.1 - - [11/Dec/2026 16:53:10] "GET /info/5 HTTP/1.1" 200 -
+frontend_server   | CACHE INVALIDATED: Book 5
+frontend_server   | 172.19.0.2 - - [11/Dec/2026 16:53:55] "POST /cache/invalidate/5 HTTP/1.1" 200 -
+frontend_server   | UPDATE COMPLETED: Book 5
+frontend_server   | 172.19.0.2 - - [11/Dec/2026 16:53:55] "POST /cache/complete/5 HTTP/1.1" 200 -
+frontend_server   | CACHE MISS: Book 5
+frontend_server   | Request forwarded to: http://catalog2:5001
+frontend_server   | 172.19.0.1 - - [11/Dec/2026 16:53:55] "GET /info/5 HTTP/1.1" 200 -
+frontend_server   | CACHE HIT: Book 5
+frontend_server   | 172.19.0.1 - - [11/Dec/2026 16:53:55] "GET /info/5 HTTP/1.1" 200 -
+frontend_server   | 172.19.0.1 - - [11/Dec/2026 16:53:57] "GET /cache/stats HTTP/1.1" 200 -
