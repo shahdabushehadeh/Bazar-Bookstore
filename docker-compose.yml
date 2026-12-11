@@ -3,6 +3,8 @@ services:
   catalog:
     build: ./catalog
     container_name: catalog_server
+    environment:
+      CATALOG_ROLE: primary
     ports:
       - "5001:5001"
     networks:
@@ -11,6 +13,8 @@ services:
   catalog2:
     build: ./catalog
     container_name: catalog_server_2
+    environment:
+      CATALOG_ROLE: replica
     ports:
       - "5003:5001"
     networks:
