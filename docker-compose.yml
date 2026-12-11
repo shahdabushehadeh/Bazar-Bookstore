@@ -1,4 +1,3 @@
-version: '3.8'
 
 services:
   catalog:
@@ -6,6 +5,14 @@ services:
     container_name: catalog_server
     ports:
       - "5001:5001"
+    networks:
+      - bazar_network
+
+  catalog2:
+    build: ./catalog
+    container_name: catalog_server_2
+    ports:
+      - "5003:5001"
     networks:
       - bazar_network
 
@@ -26,6 +33,7 @@ services:
       - "5000:5000"
     depends_on:
       - catalog
+      - catalog2
       - order
     networks:
       - bazar_network
