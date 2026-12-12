@@ -23,6 +23,8 @@ services:
   order:
     build: ./order
     container_name: order_server
+    environment:
+      ORDER_ROLE: primary
     ports:
       - "5002:5002"
     depends_on:
@@ -34,6 +36,8 @@ services:
   order2:
     build: ./order
     container_name: order_server_2
+    environment:
+      ORDER_ROLE: replica
     ports:
       - "5004:5002"
     depends_on:
