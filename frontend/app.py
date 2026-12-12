@@ -17,9 +17,13 @@ ORDER_SERVERS = [
     "http://order2:5002"
 ]
 
-# Round Robin
+# Catalog Round Robin
 catalog_index = 0
 catalog_lock = Lock()
+
+# Order Round Robin
+order_index = 0
+order_lock = Lock()
 
 # In-memory LRU cache
 cache = OrderedDict()
@@ -43,9 +47,24 @@ def get_catalog_server():
 
     with catalog_lock:
         server = CATALOG_SERVERS[catalog_index]
+
         catalog_index = (
             catalog_index + 1
         ) % len(CATALOG_SERVERS)
+
+    return server
+
+
+# Round Robin for Order servers
+def get_order_server():
+    global order_index
+
+    with order_lock:
+        server = ORDER_SERVERS[order_index]
+
+        order_index = (
+            order_index + 1
+        ) % len(ORDER_SERVERS)
 
     return server
 
@@ -284,12 +303,16 @@ def clear_cache():
     })
 
 
+# Purchase with Order Round Robin load balancing
 @app.route("/purchase/<int:item_id>", methods=["POST"])
 def purchase(item_id):
 
-    # Order load balancing will be enabled
-    # after order database synchronization.
-    server = ORDER_SERVERS[0]
+    server = get_order_server()
+
+    print(
+        f"Purchase forwarded to: {server}",
+        flush=True
+    )
 
     try:
         response = requests.post(
