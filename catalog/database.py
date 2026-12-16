@@ -1,3 +1,4 @@
+
 import sqlite3
 import os
 
@@ -35,7 +36,17 @@ def init_db():
          "undergraduate school", 35, 5),
 
         (4, "Cooking for the Impatient Undergrad",
-         "undergraduate school", 30, 5)
+         "undergraduate school", 30, 5),
+
+        # New books added in Lab 2
+        (5, "How to finish Project 3 on time",
+         "distributed systems", 45, 10),
+
+        (6, "Why theory classes are so hard.",
+         "undergraduate school", 35, 10),
+
+        (7, "Spring in the Pioneer Valley",
+         "undergraduate school", 25, 10)
     ]
 
     connection.executemany("""

@@ -1,21 +1,48 @@
-version: '3.8'
 
 services:
   catalog:
     build: ./catalog
     container_name: catalog_server
+    environment:
+      CATALOG_ROLE: primary
     ports:
       - "5001:5001"
+    networks:
+      - bazar_network
+
+  catalog2:
+    build: ./catalog
+    container_name: catalog_server_2
+    environment:
+      CATALOG_ROLE: replica
+    ports:
+      - "5003:5001"
     networks:
       - bazar_network
 
   order:
     build: ./order
     container_name: order_server
+    environment:
+      ORDER_ROLE: primary
     ports:
       - "5002:5002"
     depends_on:
       - catalog
+      - catalog2
+    networks:
+      - bazar_network
+
+  order2:
+    build: ./order
+    container_name: order_server_2
+    environment:
+      ORDER_ROLE: replica
+    ports:
+      - "5004:5002"
+    depends_on:
+      - catalog
+      - catalog2
     networks:
       - bazar_network
 
@@ -26,7 +53,9 @@ services:
       - "5000:5000"
     depends_on:
       - catalog
+      - catalog2
       - order
+      - order2
     networks:
       - bazar_network
 
