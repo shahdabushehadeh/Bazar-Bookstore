@@ -1,0 +1,11 @@
+request,status,response_time_ms,remaining_quantity,result
+1,200,104.141,28,Purchase successful
+2,200,97.06,27,Purchase successful
+3,200,74.593,26,Purchase successful
+4,200,93.803,25,Purchase successful
+5,200,68.237,24,Purchase successful
+6,200,96.855,23,Purchase successful
+7,200,88.722,22,Purchase successful
+8,200,70.434,21,Purchase successful
+9,200,88.999,20,Purchase successful
+10,200,77.272,19,Purchase successful
