@@ -224,7 +224,27 @@ We tested the main features that we implemented in Lab 2.
 
 We also saved test scripts, CSV results, graphs, and execution logs in the `docs` folder.
 
-### 12. Conclusion
+### 12. Post-Invalidation Test
+
+We also tested the request response time after cache invalidation.
+
+We sent 20 requests. Before each request, we updated the book information to invalidate the cached data.
+
+All 20 requests returned Cache MISS, which means the Frontend requested fresh data from the Catalog server.
+
+The results were:
+
+| Measurement | Result |
+|---|---:|
+| Number of requests | 20 |
+| Cache MISS | 20 |
+| Average response time | 17.267 ms |
+| Minimum response time | 7.024 ms |
+| Maximum response time | 30.139 ms |
+
+This test shows that the cache invalidation process works correctly in our tests.
+
+### 13. Conclusion
 
 In Lab 2, we improved our online bookstore by adding replication, load balancing, and caching.
 
